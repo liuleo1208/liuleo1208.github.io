@@ -391,6 +391,7 @@
     .car-btn{width:46px;height:46px}
     .car-btn.prev{left:8px}.car-btn.next{right:8px}
   }
+.spot,.shop-mini,section[id]{scroll-margin-top:120px}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-N686Z02FHE"></script>
@@ -1317,7 +1318,11 @@
     document.title = TITLES[name] || TITLES.home;
     if (anchor){
       var el = document.getElementById(anchor);
-      if (el){ el.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "start"}); return; }
+      if (el){
+        var jump = function(){ el.scrollIntoView({behavior: "auto", block: "start"}); };
+        jump(); setTimeout(jump, 350); setTimeout(jump, 900);
+        return;
+      }
     }
     window.scrollTo({top: 0, left: 0, behavior: "instant"});
   }
