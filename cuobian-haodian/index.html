@@ -1245,7 +1245,7 @@
       ? '<img src="'+s.img+'" alt="'+esc(s.name)+'" loading="lazy" onerror="this.remove()" />'
       : '<span class="fallback-name">'+esc(s.name)+'</span>';
     var mapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.name + " " + s.addr);
-    return '<article class="spot" id="spot-'+encodeURIComponent(s.name)+'">' +
+    return '<article class="spot" id="spot-'+s.name+'">' +
       '<div class="spot-photo">'+photo+'</div>' +
       '<div class="spot-body">' +
         '<div class="spot-top"><h4>'+esc(s.name)+'</h4><span class="town">'+esc(s.town)+'</span></div>' +
