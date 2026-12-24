@@ -404,7 +404,7 @@
 
 /* ===== 聖誕主題 xmas-theme（移除：刪這段 CSS + body 開頭 .xmas-decor + 首頁 .xmas-blessing） ===== */
 .xmas-garland{position:fixed;top:0;left:0;right:0;height:10px;z-index:90;pointer-events:none;background:radial-gradient(circle at 8px 5px,#d64541 4px,transparent 5px),radial-gradient(circle at 28px 5px,#1e7a46 4px,transparent 5px),radial-gradient(circle at 48px 5px,#f2b134 4px,transparent 5px);background-size:60px 10px;background-repeat:repeat-x;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
-.xmas-snow{position:fixed;inset:0;z-index:89;pointer-events:none;overflow:hidden}
+.xmas-snow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.55}
 .xmas-snow i{position:absolute;top:-4vh;font-style:normal;color:#fff;text-shadow:0 0 6px rgba(120,170,200,.9),0 1px 2px rgba(90,130,160,.6);animation:xmas-fall linear infinite;will-change:transform}
 @keyframes xmas-fall{0%{transform:translate3d(0,-4vh,0) rotate(0)}100%{transform:translate3d(4vw,108vh,0) rotate(320deg)}}
 @media (prefers-reduced-motion:reduce){.xmas-snow i{animation:none}}
