@@ -450,7 +450,7 @@ h1::after{content:" 🎄"}
       <a href="#/">首頁</a>
       <a href="#/food">吃吃喝喝</a>
       <a href="#/outings">出門走走</a>
-      <a href="https://lin.ee/SafNNTz" target="_blank" rel="noopener" class="cta"><span class="hide-mobile">在地老闆，</span>我的店也想加入</a>
+      <a href="#/join" class="cta"><span class="hide-mobile">在地老闆，</span>我的店也想加入</a>
     </nav>
   </div>
 </header>
@@ -694,6 +694,18 @@ h1::after{content:" 🎄"}
           <p class="sub">用 Chrome 打開這個網頁 → 點右上角「⋮」選單 → 選「安裝應用程式」或「加到主畫面」→ 按「安裝／加入」，之後點圖示就能開。</p>
         </article>
       </div>
+    </div>
+  </section>
+</div><!-- /首頁 -->
+
+<!-- 分頁：厝邊店家方案 -->
+<div class="page" data-page="join" hidden>
+  <a class="back-btn" href="#/">← 回首頁</a>
+  <section aria-labelledby="join-h">
+    <div class="merchant">
+      <span class="badge">給在地老闆</span>
+      <h2 id="join-h">厝邊店家招募中</h2>
+      <p class="lead">開店不容易，我們陪您把店介紹給厝邊鄰居。先看看方案，覺得適合，再點下面的官方 LINE 跟我們說一聲就好。</p>
       <div class="plans" style="grid-template-columns:minmax(0,640px);justify-content:center">
         <article class="plan hot">
           <span class="flag">2027/1/31 前登記免費！！</span>
@@ -735,7 +747,9 @@ h1::after{content:" 🎄"}
       </div>
     </div>
   </section>
-</div><!-- /首頁 -->
+</div>
+
+
 
 <!-- 分頁：吃吃喝喝 -->
 <div class="page" data-page="food" hidden>
@@ -1163,7 +1177,7 @@ h1::after{content:" 🎄"}
       <a href="#/">首頁</a> ·
       <a href="#/food">吃吃喝喝</a> ·
       <a href="#/outings">出門走走</a> ·
-      <a href="#merchant">厝邊店家招募中</a>
+      <a href="#/join">厝邊店家招募中</a>
     </div>
   </div>
 </footer>
@@ -1466,7 +1480,7 @@ h1::after{content:" 🎄"}
   }
   /* ===== 分頁 hash 路由：#/ 首頁、#/food、#/beauty、#/car、#/home、#/outings、#/life ===== */
   var ROUTES = { "": "home", "/": "home", "/food": "food", "/beauty": "beauty",
-                 "/car": "car", "/home": "home-repair", "/outings": "outings", "/life": "life" };
+                 "/car": "car", "/home": "home-repair", "/outings": "outings", "/life": "life", "/join": "join" };
   var TITLES = {
     "home": "頭份竹南找店家｜生活指南",
     "food": "吃吃喝喝｜頭份竹南找店家",
@@ -1475,6 +1489,7 @@ h1::after{content:" 🎄"}
     "home-repair": "家裡修繕｜頭份竹南找店家",
     "outings": "出門走走｜頭份竹南找店家",
     "life": "生活大小事｜頭份竹南找店家",
+    "join": "厝邊店家方案｜頭份竹南找店家",
     "shop": "頭份麵線鋪｜頭份竹南找店家",
     "shop-diguqiu": "可以可以地瓜球｜頭份竹南找店家",
     "shop-niho": "Niho 你好・麵包｜頭份竹南找店家",
@@ -1482,7 +1497,7 @@ h1::after{content:" 🎄"}
   };
   /* 舊錨點相容：#shop 跳吃吃喝喝頁的麵線鋪介紹，#merchant 等回首頁對應區塊 */
   var LEGACY = { "#top": ["home", null], "#story-shops": ["home", "story-shops"],
-                 "#scenes": ["home", "scenes"], "#merchant": ["home", "merchant"],
+                 "#scenes": ["home", "scenes"], "#merchant": ["join", null],
                  "#shop": ["shop", null], "#shop-diguqiu": ["shop-diguqiu", null], "#shop-niho": ["shop-niho", null], "#shop-wanji": ["shop-wanji", null], "#spot-longfeng": ["outings", "spot-后厝龍鳳宮"], "#spot-wugu": ["outings", "spot-竹南五穀宮"], "#spot-yongheshan": ["outings", "spot-永和山水庫"], "#spot-longfeng-port": ["outings", "spot-龍鳳漁港"], "#spot-shangshun": ["outings", "spot-尚順育樂世界"], "#spot-holiday-forest": ["outings", "spot-假日之森"] };
   function currentRoute(){
     var h = window.location.hash || "";
