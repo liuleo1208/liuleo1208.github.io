@@ -1839,5 +1839,19 @@
   sync();
 })();
 </script>
+
+<script>
+/* 點擊計數:地圖/電話/LINE加入 -> GA事件 */
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a'); if(!a||typeof gtag!=='function')return;
+  var href=a.getAttribute('href')||'';
+  var page=(location.hash||'#/').replace('#','')||'/';
+  var type=null;
+  if(href.indexOf('google.com/maps')>-1)type='click_map';
+  else if(href.indexOf('tel:')===0)type='click_phone';
+  else if(href.indexOf('lin.ee/SafNNTz')>-1)type='click_join_line';
+  if(type)gtag('event',type,{page:page,label:(a.textContent||'').trim().slice(0,40)});
+});
+</script>
 </body>
 </html>
