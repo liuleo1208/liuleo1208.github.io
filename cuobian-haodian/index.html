@@ -1831,8 +1831,8 @@
       b.classList.toggle('on',on);
       b.setAttribute('aria-pressed',on?'true':'false');
       b.setAttribute('aria-label',(on?'取消收藏 ':'收藏 ')+SHOPS[id]);
-      b.title=on?'取消收藏':'加入我的最愛';
-      b.textContent=b.classList.contains('fav-btn-page')?((on?'♥ 已收藏':'♡ 加入我的最愛')):(on?'♥':'♡');
+      b.title=on?'取消收藏':'加入最愛，這間店就會顯示在首頁囉';
+      b.textContent=b.classList.contains('fav-btn-page')?((on?'♥ 已收藏，會顯示在首頁':'♡ 加入最愛，這間店就會顯示在首頁囉')):(on?'♥':'♡');
     });
     renderFavs();
     /* renderFavs 新建的按鈕也要同步狀態（不遞迴） */
@@ -1841,7 +1841,7 @@
       b.classList.toggle('on',on);
       b.setAttribute('aria-pressed',on?'true':'false');
       b.setAttribute('aria-label',(on?'取消收藏 ':'收藏 ')+SHOPS[id]);
-      b.title=on?'取消收藏':'加入我的最愛';
+      b.title=on?'取消收藏':'加入最愛，這間店就會顯示在首頁囉';
       b.textContent=on?'♥':'♡';
     });
   }
