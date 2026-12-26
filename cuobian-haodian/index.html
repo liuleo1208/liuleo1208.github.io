@@ -1588,14 +1588,16 @@
     var imgs = document.querySelectorAll('[data-page="' + page + '"] .gallery img');
     return indexes.map(function(i){ return imgs[i] ? imgs[i].src : null; });
   }
+  /* 分類卡照片原則（2026-12-26 HAZE 定案）：輪播輪「不同店家」；分類只有一間店時只放一張、不輪播，有其他店加入才輪播。新店上架照此原則更新這裡。 */
   scenePhotoRotator(document.querySelector('[data-scene-photos="food"]'),
-    [slideImgSrc("#shop"), slideImgSrc("#shop-diguqiu"), slideImgSrc("#shop-niho")], 0);
+    [slideImgSrc("#shop-diguqiu"), slideImgSrc("#shop-niho"), slideImgSrc("#shop")].concat(
+      shopImgSrcs("shop-tianyun", [0]), shopImgSrcs("shop-qingying", [0]), shopImgSrcs("shop-jiangji", [0])), 0);
   scenePhotoRotator(document.querySelector('[data-scene-photos="car"]'),
     [slideImgSrc("#shop-wanji")], 0);
   scenePhotoRotator(document.querySelector('[data-scene-photos="outings"]'),
     [SPOTS[0] && SPOTS[0].img, SPOTS[5] && SPOTS[5].img, SPOTS[4] && SPOTS[4].img], 1500);
   scenePhotoRotator(document.querySelector('[data-scene-photos="life"]'),
-    shopImgSrcs("shop-mianhua", [0, 1, 2]), 750);
+    shopImgSrcs("shop-mianhua", [1]), 750);
 
 
   function renderSpotDetail(name){
