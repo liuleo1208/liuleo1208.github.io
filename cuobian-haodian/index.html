@@ -709,6 +709,7 @@
       </a>
       <a class="scene" href="#/life">
         <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.7-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.7 12C19.5 16.4 12 21 12 21Z"/></svg></span>
+        <span class="scene-photos" data-scene-photos="life" aria-hidden="true"></span>
         <h3>生活大小事</h3>
         <p>（寵物、洗衣、生活服務……等等）</p>
         <span class="count open">1 家店</span>
@@ -1601,12 +1602,18 @@
     var im = document.querySelector('.slide[href="' + hash + '"] .slide-photo img');
     return im ? im.src : null;
   }
+  function shopImgSrcs(page, indexes){
+    var imgs = document.querySelectorAll('[data-page="' + page + '"] .gallery img');
+    return indexes.map(function(i){ return imgs[i] ? imgs[i].src : null; });
+  }
   scenePhotoRotator(document.querySelector('[data-scene-photos="food"]'),
     [slideImgSrc("#shop"), slideImgSrc("#shop-diguqiu"), slideImgSrc("#shop-niho")], 0);
   scenePhotoRotator(document.querySelector('[data-scene-photos="car"]'),
     [slideImgSrc("#shop-wanji")], 0);
   scenePhotoRotator(document.querySelector('[data-scene-photos="outings"]'),
     [SPOTS[0] && SPOTS[0].img, SPOTS[5] && SPOTS[5].img, SPOTS[4] && SPOTS[4].img], 1500);
+  scenePhotoRotator(document.querySelector('[data-scene-photos="life"]'),
+    shopImgSrcs("shop-mianhua", [0, 1, 2]), 750);
 
 
   function renderSpotDetail(name){
