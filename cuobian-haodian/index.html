@@ -497,7 +497,13 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="#story-shops">看厝邊店家輪播 ↓</a>
           <a class="btn btn-ghost" href="https://lin.ee/SafNNTz" target="_blank" rel="noopener">在地老闆，加入頭份竹南厝邊好店</a>
+          <button type="button" class="btn btn-accent" id="install-btn">📱 加入手機主畫面</button>
         </div>
+        <dialog id="install-help" aria-labelledby="install-help-h" style="border:2.5px solid var(--ink);border-radius:20px;padding:26px 24px;max-width:min(92vw,420px);background:var(--surface);color:var(--ink);box-shadow:0 8px 0 var(--ink)">
+          <h2 id="install-help-h" style="margin:0 0 12px;font-size:22px">把厝邊好店加到主畫面</h2>
+          <p id="install-help-text" style="margin:0 0 18px;line-height:1.7;font-weight:700">用 Safari 打開這個網頁 → 點下方「分享」按鈕 → 往下滑選「加入主畫面」→ 按「加入」，主畫面就會出現厝邊好店圖示。</p>
+          <button type="button" class="btn btn-primary" id="install-help-close" style="width:100%">知道了</button>
+        </dialog>
         <div class="hero-facts">
           <a class="fact" href="#story-shops" style="text-decoration:none;color:inherit"><b>7 家</b><span>在地店家</span></a>
           <a class="fact" href="#scenes" style="text-decoration:none;color:inherit"><b>6 大</b><span>生活情境</span></a>
@@ -1668,6 +1674,35 @@
   document.getElementById("lb-next").addEventListener("click", function(e){ e.stopPropagation(); showLb(lbIdx + 1); });
   lb.addEventListener("click", function(e){ if (e.target === lb) closeLb(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeLb(); });
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('install-btn');
+  var help=document.getElementById('install-help');
+  var helpText=document.getElementById('install-help-text');
+  var deferredPrompt=null;
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  if(standalone){btn.hidden=true;return;}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;});
+  window.addEventListener('appinstalled',function(){btn.hidden=true;deferredPrompt=null;});
+  document.getElementById('install-help-close').addEventListener('click',function(){help.close();});
+  help.addEventListener('click',function(e){if(e.target===help)help.close();});
+  btn.addEventListener('click',async function(){
+    if(deferredPrompt){
+      deferredPrompt.prompt();
+      try{await deferredPrompt.userChoice;}catch(e){}
+      deferredPrompt=null;
+      return;
+    }
+    var ua=navigator.userAgent||'';
+    var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    if(!isIOS){
+      helpText.textContent='用 Chrome 打開這個網頁 → 點右上角「⋮」選單 → 選「安裝應用程式」或「加到主畫面」→ 按「安裝／加入」，之後點圖示就能開。';
+    }
+    if(typeof help.showModal==='function'){help.showModal();}
+    else{help.setAttribute('open','');}
+  });
 })();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')})}</script>
