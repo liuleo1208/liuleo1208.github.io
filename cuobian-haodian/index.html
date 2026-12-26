@@ -429,6 +429,16 @@
 .xmas-blessing{display:inline-block;background:linear-gradient(90deg,#14532d,#1e7a46);color:#fff;font-weight:900;font-size:16px;padding:9px 18px;border-radius:999px;border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
 .xmas-blessing b{color:#ffe08a}
 /* ===== /跨年主題 ===== */
+
+/* ===== 我的最愛 favorites ===== */
+.shop-mini{position:relative;padding-right:58px}
+.fav-btn{position:absolute;top:8px;right:8px;z-index:3;width:40px;height:40px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:#b9a88f;font-size:21px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 0 rgba(61,47,33,.15)}
+.fav-btn.on{color:#e23b3b;border-color:#f3b8b8;background:#fff1f1}
+.fav-btn:active{transform:scale(.92)}
+.fav-btn-page{position:static;width:auto;height:auto;padding:8px 18px;font-size:16px;font-weight:900;gap:6px;color:var(--ink)}
+.fav-btn-page.on{color:#e23b3b}
+.fav-row{margin:0 0 14px}
+#my-favorites .fav-list{display:block}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-N686Z02FHE"></script>
@@ -584,6 +594,18 @@
       </div>
     </div>
   </div>
+
+
+  <!-- 我的最愛（有收藏才顯示，存客人手機 localStorage） -->
+  <section id="my-favorites" aria-labelledby="my-favorites-h" hidden>
+    <div class="sec-head">
+      <span class="badge">❤️ 我的最愛</span>
+      <h2 id="my-favorites-h">我收藏的店</h2>
+      <p>喜歡的店都在這裡，點下去就進那一家的專屬頁。</p>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+    <div class="fav-list" id="fav-list"></div>
+  </section>
 
   <!-- 厝邊店家首頁輪播 -->
   <section id="story-shops" aria-labelledby="story-shops-h">
@@ -1706,5 +1728,81 @@
 })();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')})}</script>
+
+<script>
+/* ===== 我的最愛：愛心收藏，存 localStorage（客人自己手機，不用註冊） ===== */
+(function(){
+  var KEY='cuobian-favorites';
+  var SHOPS={'shop':'頭份麵線鋪','shop-diguqiu':'可以可以地瓜球','shop-niho':'Niho 你好・麵包','shop-tianyun':'天雲扁食（竹南店）','shop-qingying':'輕盈小盒子','shop-jiangji':'江技舊記（頭份店）','shop-wanji':'萬吉車酷'};
+  function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a.filter(function(id){return SHOPS[id]}):[]}catch(e){return[]}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  var favs=load();
+  function isFav(id){return favs.indexOf(id)>=0}
+  function makeBtn(id,page){
+    var b=document.createElement('button');
+    b.type='button';b.className='fav-btn'+(page?' fav-btn-page':'');
+    b.setAttribute('data-fav',id);
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      if(isFav(id))favs=favs.filter(function(x){return x!==id});
+      else favs.push(id);
+      save(favs);sync();
+    });
+    return b;
+  }
+  /* 目錄小卡愛心 */
+  document.querySelectorAll('a.shop-mini[href^="#shop"]').forEach(function(card){
+    var id=card.getAttribute('href').slice(1);
+    if(!SHOPS[id])return;
+    card.appendChild(makeBtn(id,false));
+  });
+  /* 專頁愛心（標題下方一顆收藏按鈕） */
+  Object.keys(SHOPS).forEach(function(id){
+    var page=document.querySelector('.page[data-page="'+id+'"]');
+    if(!page)return;
+    var head=page.querySelector('.sec-head');
+    if(!head)return;
+    var row=document.createElement('div');row.className='fav-row';
+    row.appendChild(makeBtn(id,true));
+    head.parentNode.insertBefore(row,head.nextSibling);
+  });
+  function renderFavs(){
+    var sec=document.getElementById('my-favorites');
+    var list=document.getElementById('fav-list');
+    if(!sec||!list)return;
+    sec.hidden=favs.length===0;
+    list.innerHTML='';
+    favs.forEach(function(id){
+      var src=document.querySelector('a.shop-mini[href="#'+id+'"]');
+      if(!src)return;
+      var card=src.cloneNode(true);
+      card.querySelectorAll('.fav-btn').forEach(function(x){x.remove()});
+      card.appendChild(makeBtn(id,false));
+      list.appendChild(card);
+    });
+  }
+  function sync(){
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var id=b.getAttribute('data-fav'),on=isFav(id);
+      b.classList.toggle('on',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
+      b.setAttribute('aria-label',(on?'取消收藏 ':'收藏 ')+SHOPS[id]);
+      b.title=on?'取消收藏':'加入我的最愛';
+      b.textContent=b.classList.contains('fav-btn-page')?((on?'♥ 已收藏':'♡ 加入我的最愛')):(on?'♥':'♡');
+    });
+    renderFavs();
+    /* renderFavs 新建的按鈕也要同步狀態（不遞迴） */
+    document.querySelectorAll('#fav-list .fav-btn').forEach(function(b){
+      var id=b.getAttribute('data-fav'),on=isFav(id);
+      b.classList.toggle('on',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
+      b.setAttribute('aria-label',(on?'取消收藏 ':'收藏 ')+SHOPS[id]);
+      b.title=on?'取消收藏':'加入我的最愛';
+      b.textContent=on?'♥':'♡';
+    });
+  }
+  sync();
+})();
+</script>
 </body>
 </html>
