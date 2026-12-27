@@ -459,6 +459,22 @@
     .hero-logo{width:128px}
     .hero h1{font-size:36px}
   }
+
+  /* ===== 全站斷行修正 2026-12-27：文字自然成句，不一字一行、不拆詞 ===== */
+  body{overflow-wrap:break-word;line-break:strict}
+  h1,h2,h3,h4,.btn,button,.badge,.tab,.cat,.scene h3,.slide-body h3,.slide-body .slogan,.shop-mini h4,.shop-mini .slogan,.sec-head h2{text-wrap:balance}
+  p,li,.meta,.sub,.scene p,.slide-body .meta,.shop-mini .meta{text-wrap:pretty}
+  .btn,button{text-align:center;line-height:1.45}
+  .slide-body{overflow-wrap:normal}
+  .line-id{word-break:normal;overflow-wrap:break-word}
+  .sec-head>*{min-width:0}
+  .shop-mini>*,.scene>*,.slide>*,#ranking a>*,.info li>*{min-width:0}
+  .shop-mini h4,.shop-mini .slogan{white-space:normal;overflow:visible;text-overflow:clip}
+  #ranking a span{overflow-wrap:break-word}
+  @media (max-width:640px){
+    .sec-head p{flex-basis:100%}
+    .sec-head .rule{display:none}
+  }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-N686Z02FHE"></script>
@@ -1807,7 +1823,7 @@
   });
 })();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=20261227-hero')})}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=20261227-wrap')})}</script>
 
 <script>
 /* ===== 我的最愛：愛心收藏，存 localStorage（客人自己手機，不用註冊） ===== */
