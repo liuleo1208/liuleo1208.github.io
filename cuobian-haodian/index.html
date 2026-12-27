@@ -1437,6 +1437,7 @@ footer{border-top:3.5px solid #111}
   <a class="back-btn" href="#/food">← 回吃吃喝喝總目錄</a>
   <section id="shop-chuanliu" aria-labelledby="shop-chuanliu-h">
     <div class="sec-head"><h2 id="shop-chuanliu-h">川流麵屋｜一碗湯，熬的是堅持；<span class="hl">一塊雞排，留的是想念</span></h2><span class="rule" aria-hidden="true"></span></div>
+    <figure><video src="data-img:img/v9e50985855b9.txt" controls playsinline preload="metadata" style="width:100%;border-radius:14px"></video><figcaption>一碗湯，熬的是堅持</figcaption></figure>
     <ul class="tags" aria-label="招牌"><li>豚骨拉麵</li><li>醬烤雞排</li><li>每日限量</li></ul>
     <div class="gallery blog-story story-body">
       <p>下午三點，頭份公車總站對面，一間低調的拉麵店正亮起燈。兩夫妻在裡頭忙裡忙外，一個顧湯、一個備料，準備迎接晚上的客人。這就是今天想介紹給大家的主角：川流麵屋。</p><figure><button type="button" data-cap="公車總站對面，低調的拉麵小店"><img src="data-img:img/8f31f5314962.txt" alt="公車總站對面，低調的拉麵小店" loading="lazy"></button><figcaption>公車總站對面，低調的拉麵小店</figcaption></figure>
@@ -2116,7 +2117,7 @@ function load(el){var a=el.getAttribute('src');if(!a||a.indexOf('data-img:')!==0
 if(cache[src]&&cache[src]!=='loading'){el.src=cache[src];return}
 if(cache[src]==='loading')return;cache[src]='loading';
 fetch(src).then(function(r){return r.text()}).then(function(t){cache[src]=t;document.querySelectorAll('img,video').forEach(function(e){if(e.getAttribute('src')==='data-img:'+src)e.src=t})}).catch(function(){delete cache[src]})}
-function scan(){document.querySelectorAll('.page:not([hidden]) img[src^="data-img:"],.page:not([hidden]) video[src^="data-img:"],header img[src^="data-img:"],footer img[src^="data-img:"]').forEach(load)}
+function scan(){document.querySelectorAll('.page:not([hidden]) img[src^="data-img:"],video[src^="data-img:"],.page:not([hidden]) video[src^="data-img:"],header img[src^="data-img:"],video[src^="data-img:"],footer img[src^="data-img:"],video[src^="data-img:"]').forEach(load)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();
 window.addEventListener('hashchange',function(){setTimeout(scan,50)});
 setInterval(scan,1500);
