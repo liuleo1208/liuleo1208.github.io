@@ -475,6 +475,31 @@
     .sec-head p{flex-basis:100%}
     .sec-head .rule{display:none}
   }
+
+/* ===== POP 風格（2026-12-27 HAZE 定案：整個網站這種感覺） ===== */
+body{background-image:radial-gradient(rgba(244,162,97,.35) 2px,transparent 2.2px);background-size:22px 22px}
+.hero{padding:14px 0 2px}
+.hero-brand{gap:14px}
+.hero-logo{width:clamp(88px,12vw,120px)}
+.hero h1{font-size:clamp(30px,5vw,44px);margin:8px 0 4px}
+.hero .sub{margin-top:8px}
+.btn{border:3px solid #111;box-shadow:4px 4px 0 #111}
+.btn:hover{box-shadow:6px 6px 0 #111}
+.badge{border:2.5px solid #111;box-shadow:3px 3px 0 #111;background:#ffd23f;color:#111}
+.badge.pine{background:#2a9d8f;color:#fff}
+.sec-head{margin-bottom:14px}
+.sec-head h2{background:linear-gradient(transparent 58%,#ffd23f 58% 94%,transparent 94%)}
+.slide{border:3.5px solid #111;box-shadow:6px 6px 0 #111}
+.shop-mini,.scene-card,.fact{border:3px solid #111 !important;box-shadow:4px 4px 0 #111 !important}
+.pop-blessing{position:relative;overflow:hidden;margin-top:12px;border:3.5px solid #111;border-radius:18px;background-color:#ffd23f;background-image:radial-gradient(#f4a261 2.2px,transparent 2.3px);background-size:16px 16px;box-shadow:6px 6px 0 #111;text-align:center;padding:18px 14px 16px}
+.pop-tag{position:absolute;top:8px;color:#fff;border:2.5px solid #111;border-radius:999px;padding:2px 10px;font-weight:900;font-size:12px}
+.pop-tag-l{left:10px;background:#e63946;transform:rotate(-8deg)}
+.pop-tag-r{right:10px;background:#2a9d8f;transform:rotate(7deg)}
+.pop-title{display:inline-block;background:#fff;border:3px solid #111;border-radius:14px;box-shadow:4px 4px 0 #111;padding:6px 22px;font-size:30px;font-weight:900;letter-spacing:4px;transform:rotate(-2deg);color:#111}
+.pop-title span{color:#e63946}
+.pop-blessing p{margin:12px 0 0;font-size:16px;font-weight:900;line-height:1.55;color:#111}
+.pop-chips{margin-top:10px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.pop-chips span{color:#fff;border:2.5px solid #111;border-radius:999px;padding:3px 12px;font-weight:900;font-size:13px}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-N686Z02FHE"></script>
@@ -536,18 +561,18 @@
           <h1>頭份竹南<br />厝邊<span class="hl">好店</span></h1>
           <button type="button" id="install-btn"><span class="install-line1">📱 把厝邊好店像 App 一樣放在手機裡</span><span class="install-line2">點我加入 →</span></button>
         </div>
-        <p class="xmas-blessing">🎆 新年快樂！<b>厝邊鄰居，平安順心</b> 🧧</p>
+        <div class="pop-blessing">
+          <span class="pop-tag pop-tag-l">2027</span><span class="pop-tag pop-tag-r">HAPPY!</span>
+          <span class="pop-title">新年<span>快樂</span>！</span>
+          <p>厝邊鄰居，平安順心<br />新的一年，好吃好逛都找得到</p>
+          <div class="pop-chips"><span style="background:#e63946;transform:rotate(-3deg)">平安</span><span style="background:#2a9d8f;transform:rotate(2deg)">順心</span><span style="background:#457b9d;transform:rotate(-2deg)">好吃</span><span style="background:#e76f51;transform:rotate(3deg)">好逛</span></div>
+        </div>
         <p class="sub">歡迎來坐！這裡放的，都是<strong>家附近的店家</strong>，整理在這裡，讓厝邊鄰居找店方便。不用問東問西找不到，照著走，就像鄰居在前面帶路一樣。</p>
         <dialog id="install-help" aria-labelledby="install-help-h" style="border:2.5px solid var(--ink);border-radius:20px;padding:26px 24px;max-width:min(92vw,420px);background:var(--surface);color:var(--ink);box-shadow:0 8px 0 var(--ink)">
           <h2 id="install-help-h" style="margin:0 0 12px;font-size:22px">把厝邊好店加到主畫面</h2>
           <p id="install-help-text" style="margin:0 0 18px;line-height:1.7;font-weight:700">用 Safari 打開這個網頁 → 點下方「分享」按鈕 → 往下滑選「加入主畫面」→ 按「加入」，主畫面就會出現厝邊好店圖示。</p>
           <button type="button" class="btn btn-primary" id="install-help-close" style="width:100%">知道了</button>
         </dialog>
-        <div class="hero-facts">
-          <a class="fact" href="#story-shops" style="text-decoration:none;color:inherit"><b>8 家</b><span>在地店家</span></a>
-          <a class="fact" href="#scenes" style="text-decoration:none;color:inherit"><b>6 大</b><span>生活情境</span></a>
-          <a class="fact" href="#/outings" style="text-decoration:none;color:inherit"><b>28 個</b><span>在地景點</span></a>
-        </div>
       </div>
       <div class="street hero-street" aria-hidden="true">
       <svg viewBox="0 0 1080 168" role="presentation" focusable="false">
