@@ -1723,11 +1723,11 @@ footer{border-top:3.5px solid #111}
   }
   function slideImgSrc(hash){
     var im = document.querySelector('.slide[href="' + hash + '"] .slide-photo img');
-    return im ? im.src : null;
+    return im ? im.getAttribute("src") : null;
   }
   function shopImgSrcs(page, indexes){
     var imgs = document.querySelectorAll('[data-page="' + page + '"] .gallery img');
-    return indexes.map(function(i){ return imgs[i] ? imgs[i].src : null; });
+    return indexes.map(function(i){ return imgs[i] ? imgs[i].getAttribute("src") : null; });
   }
   /* 分類卡照片原則（2026-12-26 HAZE 定案）：輪播輪「不同店家」；分類只有一間店時只放一張、不輪播，有其他店加入才輪播。新店上架照此原則更新這裡。 */
   scenePhotoRotator(document.querySelector('[data-scene-photos="food"]'),
