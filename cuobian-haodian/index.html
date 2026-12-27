@@ -526,6 +526,9 @@ footer{border-top:3.5px solid #111}
 
 .hero-brand h1{flex-basis:100%;white-space:nowrap;font-size:clamp(30px,9vw,44px);text-align:center}
 .hero{padding-top:10px;padding-bottom:12px}
+
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.pop-blessing{border:3.5px dashed #e76f51;animation:floaty 3s ease-in-out infinite;margin-top:18px}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-N686Z02FHE"></script>
@@ -579,11 +582,6 @@ footer{border-top:3.5px solid #111}
     <div class="hero-grid">
       <div>
         <div class="hero-brand">
-          <span class="place">厝邊你好 · 家附近的店家</span>
-          <div class="mascot">
-            <span class="speech" aria-hidden="true">厝邊，來坐！</span>
-            <img class="hero-logo" src="data-img:img/d87988cec708.txt" alt="頭份竹南厝邊好店 logo，笑臉小房子" />
-          </div>
           <h1>頭份竹南<span class="hl">厝邊好店</span></h1>
           <button type="button" id="install-btn"><span class="install-line1">📱 把厝邊好店像 App 一樣放在手機裡</span><span class="install-line2">點我加入 →</span></button>
         </div>
