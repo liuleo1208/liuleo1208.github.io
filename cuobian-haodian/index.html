@@ -1997,14 +1997,14 @@ document.addEventListener('click',function(e){
 </script>
 <script>
 (function(){var cache={};
-function load(el){var src=el.getAttribute('src');if(!src||src.indexOf('data-img:')!==0)return;src=src.slice(9);
-if(cache[src]){el.src=cache[src];return}
-cache[src]='loading';
-fetch(src).then(function(r){return r.text()}).then(function(t){cache[src]=t;document.querySelectorAll('img,video').forEach(function(e){var a=e.getAttribute('src');if(a==='data-img:'+src)e.src=t})}).catch(function(){delete cache[src]})}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);io.unobserve(e.target)}})},{rootMargin:'600px'});
-function scan(){document.querySelectorAll('img[src^="data-img:"],video[src^="data-img:"]').forEach(function(el){if(!el.dataset.obs){el.dataset.obs=1;io.observe(el)}})}
+function load(el){var a=el.getAttribute('src');if(!a||a.indexOf('data-img:')!==0)return;var src=a.slice(9);
+if(cache[src]&&cache[src]!=='loading'){el.src=cache[src];return}
+if(cache[src]==='loading')return;cache[src]='loading';
+fetch(src).then(function(r){return r.text()}).then(function(t){cache[src]=t;document.querySelectorAll('img,video').forEach(function(e){if(e.getAttribute('src')==='data-img:'+src)e.src=t})}).catch(function(){delete cache[src]})}
+function scan(){document.querySelectorAll('.page:not([hidden]) img[src^="data-img:"],.page:not([hidden]) video[src^="data-img:"],header img[src^="data-img:"],footer img[src^="data-img:"]').forEach(load)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();
-new MutationObserver(function(){scan()}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+window.addEventListener('hashchange',function(){setTimeout(scan,50)});
+setInterval(scan,1500);
 })();
 </script>
 </body>
