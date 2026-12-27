@@ -1703,7 +1703,9 @@ footer{border-top:3.5px solid #111}
     if (!el || !srcs.length) return;
     var imgs = srcs.map(function(src, idx){
       var im = document.createElement("img");
-      im.src = src; im.alt = ""; im.loading = "lazy";
+      im.alt = "";
+      if (String(src).indexOf("data-img:") === 0) { fetch(src.slice(9)).then(function(r){return r.text()}).then(function(t){ im.src = t; }); }
+      else im.src = src;
       if (idx === 0) im.className = "on";
       im.onerror = function(){ if(String(im.getAttribute("src")).indexOf("data-img:")!==0) im.remove(); };
       el.appendChild(im);
