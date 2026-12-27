@@ -592,6 +592,7 @@ footer{border-top:3.5px solid #111}
           <span class="pop-title">新年<span>快樂</span>！</span>
           <p>厝邊鄰居，平安順心<br />新的一年，好吃好逛都找得到</p>
           <div class="pop-chips"><span style="background:#e63946;transform:rotate(-3deg)">平安</span><span style="background:#2a9d8f;transform:rotate(2deg)">順心</span><span style="background:#457b9d;transform:rotate(-2deg)">好吃</span><span style="background:#e76f51;transform:rotate(3deg)">好逛</span></div>
+          <a href="#offers" style="display:inline-block;margin-top:12px;background:#e63946;color:#fff;border:3px solid #111;border-radius:999px;box-shadow:4px 4px 0 #111;padding:9px 20px;font-weight:900;text-decoration:none">🎁 厝邊好店專屬優惠，點我看 →</a>
         </div>
         <p class="sub">歡迎來坐！這裡放的，都是<strong>家附近的店家</strong>，整理在這裡，讓厝邊鄰居找店方便。不用問東問西找不到，照著走，就像鄰居在前面帶路一樣。</p>
         <dialog id="install-help" aria-labelledby="install-help-h" style="border:2.5px solid var(--ink);border-radius:20px;padding:26px 24px;max-width:min(92vw,420px);background:var(--surface);color:var(--ink);box-shadow:0 8px 0 var(--ink)">
@@ -1440,6 +1441,19 @@ footer{border-top:3.5px solid #111}
   </section>
   <p style="text-align:center;margin:26px 0"><a class="btn btn-ghost" href="#/life">← 回生活大小事，看其他店家</a></p>
 </div>
+<div class="page" data-page="offers" hidden>
+  <a class="back-btn" href="#/">← 回首頁</a>
+  <section aria-labelledby="offers-h">
+    <div class="sec-head"><h2 id="offers-h">🎁 厝邊好店專屬優惠</h2><span class="rule" aria-hidden="true"></span></div>
+    <p style="font-weight:700">出示本頁給店家，就能享厝邊專屬好康。點優惠卡可以看店家介紹。</p>
+    <a href="#shop-niho" style="display:block;text-decoration:none;color:inherit;border:3px dashed #e4572e;border-radius:16px;padding:16px;background:#fff;box-shadow:4px 4px 0 #111;margin-top:14px">
+      <b style="font-size:18px">Niho 你好・麵包</b><br>
+      <span style="color:#e63946;font-weight:900;font-size:22px">出示網頁，麵包全品項 95 折</span><br>
+      <small>無限量，結帳時出示本頁即可 · 點我看店家介紹 →</small>
+    </a>
+    <div style="border:3px dashed #bbb;border-radius:16px;padding:16px;background:#fff;color:#888;margin-top:14px;font-weight:700">更多店家優惠陸續加入中…</div>
+  </section>
+</div>
 <div class="page" data-page="spot-detail" hidden>
   <a class="back-btn" href="#/outings">← 回出門走走</a>
   <div id="spot-detail-body"></div>
@@ -1792,13 +1806,14 @@ footer{border-top:3.5px solid #111}
     "shop-qingying": "輕盈小盒子｜頭份竹南厝邊好店",
     "shop-jiangji": "江技舊記（頭份店）｜頭份竹南厝邊好店",
     "shop-yongji": "詠記蒸餃 甜不辣｜頭份竹南厝邊好店",
+    "offers": "專屬優惠｜頭份竹南厝邊好店",
     "shop-wanji": "萬吉車酷｜頭份竹南厝邊好店",
     "shop-mianhua": "綿花食鮮團購｜頭份竹南厝邊好店"
   };
   /* 舊錨點相容：#shop 跳吃吃喝喝頁的麵線鋪介紹，#merchant 等回首頁對應區塊 */
   var LEGACY = { "#top": ["home", null], "#story-shops": ["home", "story-shops"],
                  "#scenes": ["home", "scenes"], "#merchant": ["home", null],
-                 "#shop": ["shop", null], "#shop-diguqiu": ["shop-diguqiu", null], "#shop-niho": ["shop-niho", null], "#shop-tianyun": ["shop-tianyun", null], "#shop-qingying": ["shop-qingying", null], "#shop-jiangji": ["shop-jiangji", null], "#shop-yongji": ["shop-yongji", null], "#shop-wanji": ["shop-wanji", null], "#shop-mianhua": ["shop-mianhua", null], "#spot-longfeng": ["outings", "spot-后厝龍鳳宮"], "#spot-wugu": ["outings", "spot-竹南五穀宮"], "#spot-yongheshan": ["outings", "spot-永和山水庫"], "#spot-longfeng-port": ["outings", "spot-龍鳳漁港"], "#spot-shangshun": ["outings", "spot-尚順育樂世界"], "#spot-holiday-forest": ["outings", "spot-假日之森"] };
+                 "#shop": ["shop", null], "#shop-diguqiu": ["shop-diguqiu", null], "#shop-niho": ["shop-niho", null], "#shop-tianyun": ["shop-tianyun", null], "#shop-qingying": ["shop-qingying", null], "#shop-jiangji": ["shop-jiangji", null], "#shop-yongji": ["shop-yongji", null], "#offers": ["offers", null], "#shop-wanji": ["shop-wanji", null], "#shop-mianhua": ["shop-mianhua", null], "#spot-longfeng": ["outings", "spot-后厝龍鳳宮"], "#spot-wugu": ["outings", "spot-竹南五穀宮"], "#spot-yongheshan": ["outings", "spot-永和山水庫"], "#spot-longfeng-port": ["outings", "spot-龍鳳漁港"], "#spot-shangshun": ["outings", "spot-尚順育樂世界"], "#spot-holiday-forest": ["outings", "spot-假日之森"] };
   function currentRoute(){
     var h = window.location.hash || "";
     if (LEGACY[h]) return LEGACY[h];
