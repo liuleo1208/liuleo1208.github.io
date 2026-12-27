@@ -1997,10 +1997,14 @@ document.addEventListener('click',function(e){
 </script>
 <script>
 (function(){var cache={};
-function load(el,src){if(cache[src]){el.src=cache[src];return}fetch(src).then(function(r){return r.text()}).then(function(t){cache[src]=t;el.src=t}).catch(function(){})}
-function scan(){document.querySelectorAll('img[src^="data-img:"],video[src^="data-img:"]').forEach(function(el){load(el,el.getAttribute('src').slice(9))})}
+function load(el){var src=el.getAttribute('src');if(!src||src.indexOf('data-img:')!==0)return;src=src.slice(9);
+if(cache[src]){el.src=cache[src];return}
+cache[src]='loading';
+fetch(src).then(function(r){return r.text()}).then(function(t){cache[src]=t;document.querySelectorAll('img,video').forEach(function(e){var a=e.getAttribute('src');if(a==='data-img:'+src)e.src=t})}).catch(function(){delete cache[src]})}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);io.unobserve(e.target)}})},{rootMargin:'600px'});
+function scan(){document.querySelectorAll('img[src^="data-img:"],video[src^="data-img:"]').forEach(function(el){if(!el.dataset.obs){el.dataset.obs=1;io.observe(el)}})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();
-new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
+new MutationObserver(function(){scan()}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
 })();
 </script>
 </body>
