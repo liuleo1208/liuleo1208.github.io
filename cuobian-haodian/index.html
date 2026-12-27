@@ -1793,7 +1793,7 @@ footer{border-top:3.5px solid #111}
   /* 舊錨點相容：#shop 跳吃吃喝喝頁的麵線鋪介紹，#merchant 等回首頁對應區塊 */
   var LEGACY = { "#top": ["home", null], "#story-shops": ["home", "story-shops"],
                  "#scenes": ["home", "scenes"], "#merchant": ["home", null],
-                 "#shop": ["shop", null], "#shop-diguqiu": ["shop-diguqiu", null], "#shop-niho": ["shop-niho", null], "#shop-tianyun": ["shop-tianyun", null], "#shop-qingying": ["shop-qingying", null], "#shop-jiangji": ["shop-jiangji", null], "#shop-wanji": ["shop-wanji", null], "#shop-mianhua": ["shop-mianhua", null], "#spot-longfeng": ["outings", "spot-后厝龍鳳宮"], "#spot-wugu": ["outings", "spot-竹南五穀宮"], "#spot-yongheshan": ["outings", "spot-永和山水庫"], "#spot-longfeng-port": ["outings", "spot-龍鳳漁港"], "#spot-shangshun": ["outings", "spot-尚順育樂世界"], "#spot-holiday-forest": ["outings", "spot-假日之森"] };
+                 "#shop": ["shop", null], "#shop-diguqiu": ["shop-diguqiu", null], "#shop-niho": ["shop-niho", null], "#shop-tianyun": ["shop-tianyun", null], "#shop-qingying": ["shop-qingying", null], "#shop-jiangji": ["shop-jiangji", null], "#shop-yongji": ["shop-yongji", null], "#shop-wanji": ["shop-wanji", null], "#shop-mianhua": ["shop-mianhua", null], "#spot-longfeng": ["outings", "spot-后厝龍鳳宮"], "#spot-wugu": ["outings", "spot-竹南五穀宮"], "#spot-yongheshan": ["outings", "spot-永和山水庫"], "#spot-longfeng-port": ["outings", "spot-龍鳳漁港"], "#spot-shangshun": ["outings", "spot-尚順育樂世界"], "#spot-holiday-forest": ["outings", "spot-假日之森"] };
   function currentRoute(){
     var h = window.location.hash || "";
     if (LEGACY[h]) return LEGACY[h];
@@ -1809,7 +1809,7 @@ footer{border-top:3.5px solid #111}
       pg.hidden = pg.getAttribute("data-page") !== name;
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-tab]"), function(tab){
-      var tabName = {"shop":"food","shop-diguqiu":"food","shop-niho":"food","shop-tianyun":"food","shop-qingying":"food","shop-jiangji":"food","shop-wanji":"car","shop-mianhua":"life"}[name] || name;
+      var tabName = {"shop":"food","shop-diguqiu":"food","shop-niho":"food","shop-tianyun":"food","shop-qingying":"food","shop-jiangji":"food","shop-yongji":"food","shop-wanji":"car","shop-mianhua":"life"}[name] || name;
       var on = tab.getAttribute("data-tab") === tabName;
       tab.classList.toggle("active", on);
       if (on) tab.setAttribute("aria-current", "page");
