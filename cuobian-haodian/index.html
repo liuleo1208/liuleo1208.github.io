@@ -1465,7 +1465,7 @@ footer{border-top:3.5px solid #111}
       <img src="data-img:img/d87988cec708.txt" alt="" />
       <div>
         <span class="serif">頭份竹南厝邊好店</span><br />
-        生活指南，家附近的店家，厝邊互相介紹，日子越過越有味道。<div class="foot-ny"><span style="background:#e63946;transform:rotate(-2deg)">🎆 新年快樂</span><span style="background:#2a9d8f;transform:rotate(2deg)">平安順心</span><span style="background:#e76f51;transform:rotate(-2deg)">好吃好逛</span></div><br /><span id="view-counter" style="font-weight:900">👀 昨日瀏覽 51 人次 · 累計瀏覽 427+ 人次，謝謝厝邊鄰居來坐</span>
+        生活指南，家附近的店家，厝邊互相介紹，日子越過越有味道。<div class="foot-ny"><span style="background:#e63946;transform:rotate(-2deg)">🎆 新年快樂</span><span style="background:#2a9d8f;transform:rotate(2deg)">平安順心</span><span style="background:#e76f51;transform:rotate(-2deg)">好吃好逛</span></div><br /><span id="view-counter" style="font-weight:900">👀 累計瀏覽 <span id="visit-count">…</span> 人次，謝謝厝邊鄰居來坐</span>
       </div>
     </div>
     <div>
@@ -2022,6 +2022,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.addEventListener('hashchange',function(){setTimeout(scan,50)});
 setInterval(scan,1500);
 })();
+</script>
+<script>
+fetch('https://script.google.com/macros/s/AKfycbzBt8zQVQxYdwqunOGJhMHNbNb1z-_vKCOWk-Xzk9ueHl5Rn4H_DxippgRcwElGQQljSw/exec').then(function(r){return r.text()}).then(function(t){var n=parseInt(t,10);if(!isNaN(n))document.getElementById('visit-count').textContent=(427+n).toLocaleString();}).catch(function(){});
 </script>
 </body>
 </html>
