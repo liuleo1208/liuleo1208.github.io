@@ -2181,5 +2181,35 @@ fetch('https://script.google.com/macros/s/AKfycbzBt8zQVQxYdwqunOGJhMHNbNb1z-_vKC
 if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone){if(window.gtag)gtag('event','open_from_homescreen');}
 window.addEventListener('appinstalled',function(){if(window.gtag)gtag('event','app_installed');});
 </script>
+<script>
+/* ===== 分類目錄分頁：每頁 10 間，第 11 間起放下一頁（2026-12-29 HAZE 定） ===== */
+(function(){
+  var PER=10;
+  ['food','beauty','car','home-repair','life'].forEach(function(name){
+    var page=document.querySelector('[data-page="'+name+'"]'); if(!page)return;
+    var cards=Array.prototype.slice.call(page.querySelectorAll('.shop-mini'));
+    if(cards.length<=PER)return;
+    var total=Math.ceil(cards.length/PER), cur=1;
+    var nav=document.createElement('div');
+    nav.style.cssText='display:flex;gap:10px;align-items:center;justify-content:center;margin:16px 0 6px';
+    var prev=document.createElement('button'), next=document.createElement('button'), info=document.createElement('span');
+    [prev,next].forEach(function(b){b.type='button';b.style.cssText='font:inherit;font-weight:900;padding:9px 18px;border-radius:999px;border:3px solid #111;background:#ffd23f;color:#111;box-shadow:3px 3px 0 #111;cursor:pointer'});
+    prev.textContent='← 上一頁'; next.textContent='下一頁 →';
+    info.style.cssText='font-weight:900';
+    nav.appendChild(prev); nav.appendChild(info); nav.appendChild(next);
+    cards[cards.length-1].parentNode.insertBefore(nav,cards[cards.length-1].nextSibling);
+    function show(n){
+      cur=Math.min(Math.max(n,1),total);
+      cards.forEach(function(c,i){c.style.display=(i>=(cur-1)*PER&&i<cur*PER)?'':'none';});
+      info.textContent='第 '+cur+' / '+total+' 頁';
+      prev.style.visibility=cur>1?'visible':'hidden';
+      next.style.visibility=cur<total?'visible':'hidden';
+    }
+    prev.addEventListener('click',function(){show(cur-1);});
+    next.addEventListener('click',function(){show(cur+1);});
+    show(1);
+  });
+})();
+</script>
 </body>
 </html>
